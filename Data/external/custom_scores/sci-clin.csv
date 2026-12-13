@@ -1,0 +1,16 @@
+item,Text,sub-scale
+sci_c_1_1_clin,"המטופל מציג בעיה שהוא תופס כבלתי נסבלת ובלתי פתירה (מצב שמתואר כחסר מפלט או את עצמם כ""לא יכולים להמשיך ככה יותר"")",Entrapment
+scs_2_1_clin,חווה כאב נפשי,Affective Disturbance
+scs_2_2_clin,חווה שינויים קיצוניים במצב רוח או עליה חדה ברגשות שליליים,Affective Disturbance
+scs_2_3_clin,חווה חרדה משמעותית (כמו התקף חרדה) שמלווה בתלונות פיזיות,Affective Disturbance
+scs_2_4_clin,עליה באי יכולת לחוות ענין או הנאה או לדמיין שיהיה ענין או הנאה מחוויה עתידית שבעבר נהג להנות ממנה,Affective Disturbance
+sci_c_3_1_clin,עיסוק תמדי או אינטנסיבי במצוקה שחווה ובאירועי החיים שהובילו למצוקה (רומינציה),Loss of cognitive control
+sci_c_3_2_clin,חוסר יכולת להסיח את הדעת מדפוסי חשיבה שליליים וחזרתיים (נוקשות חשיבתית),Loss of cognitive control
+sci_c_3_3_clin,חשיבה שלילית חודרנית שמקשה לעבד מידע או לקבל החלטות (הצפה קוגניטיבית),Loss of cognitive control
+sci_c_3_4_clin,נסיונות לא מוצלחים להסיח את הדעת ממחשבות שליליות וטורדניות,Loss of cognitive control
+sci_c_4_1_clin,נע בחוסר שקט (agitation),Hyperarousal
+sci_c_4_2_clin,חווה דריכות יתר,Hyperarousal
+sci_c_4_3_clin,חווה עצבנות (איריטביליות),Hyperarousal
+sci_c_4_4_clin,חווה קשיי שינה,Hyperarousal
+sci_c_5_1_clin,מבטא לאחרונה נסיגה או צמצום בפעילויות חברתיות,Social Withdrawal
+sci_c_5_2_clin,מתחמק מתקשורת עם אחרים הקרובים אליו,Social Withdrawal

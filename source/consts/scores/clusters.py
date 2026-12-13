@@ -1,26 +1,67 @@
+from __future__ import annotations
+
+from typing import Dict, List
+
+import pandas as pd
+
+from source.consts.data_files_paths import (
+    sci_af_ca_subscales_path,
+    sci_clin_subscales_path,
+    sci_mother_subscales_path,
+)
 from source.consts.questionnaires_names import Questionnaire
+from source.data_processing.questionnaire_scores.computation.c_ssrs.cssrs_clin_columns import IDEATION_2WEEKS
+
+def _sdq_item(n: int, suffix: str = '') -> str:
+    return f'sdq_{n}{suffix}'
 
 
-SDQ_clusters = {        # there are a lot of different clusters
-        'SDQ_Conduct': ['sdq_5', 'sdq_7', 'sdq_12', 'sdq_18', 'sdq_22'],
-        'SDQ_Emo': ['sdq_3', 'sdq_8', 'sdq_13', 'sdq_16', 'sdq_24'],
-        'SDQ_Hyper': ['sdq_2', 'sdq_10', 'sdq_15', 'sdq_21', 'sdq_25'],
-        'SDQ_Peer': ['sdq_6', 'sdq_11', 'sdq_14', 'sdq_19', 'sdq_23'],
-        'SDQ_Prosocial_Behavior': ['sdq_1', 'sdq_4', 'sdq_9', 'sdq_17', 'sdq_20']
+def _build_sdq_clusters(suffix: str = '', cluster_prefix: str = 'SDQ') -> dict[str, list[str]]:
+    return {
+        f'{cluster_prefix}_Conduct': [_sdq_item(i, suffix) for i in (5, 7, 12, 18, 22)],
+        f'{cluster_prefix}_Emo': [_sdq_item(i, suffix) for i in (3, 8, 13, 16, 24)],
+        f'{cluster_prefix}_Hyper': [_sdq_item(i, suffix) for i in (2, 10, 15, 21, 25)],
+        f'{cluster_prefix}_Peer': [_sdq_item(i, suffix) for i in (6, 11, 14, 19, 23)],
+        # f'{cluster_prefix}_Prosocial_Behavior': [_sdq_item(i, suffix) for i in (1, 4, 9, 17, 20)],
         # 'SDQ_Externalizing': conduct_columns + hyper_columns,
         # 'SDQ_Internalizing': emo_columns + peer_columns,
-}
+    }
+
+
+SDQ_clusters = _build_sdq_clusters()
+SDQ_parents_m_clusters = _build_sdq_clusters('_parents_m', 'SDQ_parents')
+SDQ_parents_f_clusters = _build_sdq_clusters('_parents_f', 'SDQ_parents')
+
+
+def _normalize_sci_subscale_name(questionnaire_prefix: str, subscale: str) -> str:
+    return f"{questionnaire_prefix}_{subscale.lower().replace(' ', '_')}"
+
+
+def _build_sci_subscale_clusters(csv_path: str, questionnaire_prefix: str) -> Dict[str, List[str]]:
+    """Build SCI subscale clusters from a CSV with item and sub-scale columns."""
+    subscales_df = pd.read_csv(csv_path, encoding="utf-8", usecols=["item", "sub-scale"])
+    clusters: Dict[str, List[str]] = {}
+    for subscale, group in subscales_df.groupby("sub-scale"):
+        clusters[_normalize_sci_subscale_name(questionnaire_prefix, subscale)] = group["item"].tolist()
+    return clusters
+
+
+SCI_AF_CA_clusters = _build_sci_subscale_clusters(sci_af_ca_subscales_path, "sci_af_ca")
+SCI_MOTHER_clusters = _build_sci_subscale_clusters(sci_mother_subscales_path, "sci_mother")
+SCI_CLIN_clusters = _build_sci_subscale_clusters(sci_clin_subscales_path, "scs_clin")
 
 Clusters = {
 
     Questionnaire.sdq: SDQ_clusters,
+    Questionnaire.sdq_parents_m: SDQ_parents_m_clusters,
+    Questionnaire.sdq_parents_f: SDQ_parents_f_clusters,
     Questionnaire.erq_m: {
-        'Cognitive Reappraisal': ['erq_1_m', 'erq_3_m', 'erq_5_m', 'erq_7_m', 'erq_8_m', 'erq_10_m'],
-        'Expressive Suppression': ['erq_2_m', 'erq_4_m', 'erq_6_m', 'erq_9_m'],
+        'erq_m_Cognitive Reappraisal': ['erq_1_m', 'erq_3_m', 'erq_5_m', 'erq_7_m', 'erq_8_m', 'erq_10_m'],
+        'erq_m_Expressive Suppression': ['erq_2_m', 'erq_4_m', 'erq_6_m', 'erq_9_m'],
     },
     Questionnaire.erq_f: {
-        'Cognitive Reappraisal': ['erq_1_f', 'erq_3_f', 'erq_5_f', 'erq_7_f', 'erq_8_f', 'erq_10_f'],
-        'Expressive Suppression': ['erq_2_f', 'erq_4_f', 'erq_6_f', 'erq_9_f'],
+        'erq_f_Cognitive Reappraisal': ['erq_1_f', 'erq_3_f', 'erq_5_f', 'erq_7_f', 'erq_8_f', 'erq_10_f'],
+        'erq_f_Expressive Suppression': ['erq_2_f', 'erq_4_f', 'erq_6_f', 'erq_9_f'],
     },
 
     Questionnaire.erc_rc: {
@@ -33,8 +74,8 @@ Clusters = {
     'mast_ad': ['mast_8', 'mast_17', 'mast_22', 'mast_23', 'mast_26', 'mast_27', 'mast_29'],
     'mast_rd': ['mast_3', 'mast_4', 'mast_7', 'mast_10', 'mast_11', 'mast_12', 'mast_20', 'mast_24']},
     Questionnaire.erq_ca: {
-        'Cognitive Reappraisal': ['erq_ca_1', 'erq_ca_3', 'erq_ca_5', 'erq_ca_7', 'erq_ca_8', 'erq_ca_10'],
-        'Expressive Suppression': ['erq_ca_2', 'erq_ca_4', 'erq_ca_6', 'erq_ca_9'],
+        'erq_ca_Cognitive Reappraisal': ['erq_ca_1', 'erq_ca_3', 'erq_ca_5', 'erq_ca_7', 'erq_ca_8', 'erq_ca_10'],
+        'erq_ca_Expressive Suppression': ['erq_ca_2', 'erq_ca_4', 'erq_ca_6', 'erq_ca_9'],
     },
     Questionnaire.ders: {
     'ders_Nonacceptance_Emotional': ['ders_11', 'ders_12', 'ders_21', 'ders_23', 'ders_25', 'ders_29'],
@@ -63,8 +104,8 @@ Clusters = {
                                      'inq_4','inq_5', 'inq_6']
     },
     Questionnaire.swan_m:  {
-        'attention_swan_m': [f'swan_{i}_m' for i in range(1, 10)],
-        'impulsivity_swan_m': [f'swan_{i}_m' for i in range(10, 19)]
+        'swan_m_inattentive_score': [f'swan_{i}_m' for i in range(1, 10)],
+        'swan_m_impulsive_score': [f'swan_{i}_m' for i in range(10, 19)]
     },
     Questionnaire.ders_p_m: {
         'ders_p_m_Nonacceptance_Emotional': ['ders_11_p_m', 'ders_12_p_m', 'ders_21_p_m', 'ders_23_p_m',
@@ -79,6 +120,19 @@ Clusters = {
                                                'ders_30_p_m', 'ders_31_p_m', 'ders_35_p_m', 'ders_36_p_m'],
         'ders_p_m_Lack_Clarity': ['ders_1_p_m', 'ders_4_p_m', 'ders_5_p_m', 'ders_7_p_m', 'ders_9_p_m'],
     },
+    Questionnaire.ders_p_f: {
+        'ders_p_f_Nonacceptance_Emotional': ['ders_11_p_f', 'ders_12_p_f', 'ders_21_p_f', 'ders_23_p_f',
+                                             'ders_25_p_f', 'ders_29_p_f'],
+        'ders_p_f_Difficulty_Goal_Directed': ['ders_13_p_f', 'ders_18_p_f', 'ders_20_p_f', 'ders_26_p_f',
+                                              'ders_33_p_f'],
+        'ders_p_f_Difficulty_Impulse_Control': ['ders_3_p_f', 'ders_14_p_f', 'ders_19_p_f', 'ders_24_p_f',
+                                                'ders_27_p_f', 'ders_32_p_f'],
+        'ders_p_f_Lack_Emotional_Awareness': ['ders_2_p_f', 'ders_6_p_f', 'ders_8_p_f', 'ders_10_p_f',
+                                              'ders_17_p_f', 'ders_34_p_f'],
+        'ders_p_f_Limited_Regulation_Strategies': ['ders_15_p_f', 'ders_16_p_f', 'ders_22_p_f', 'ders_28_p_f',
+                                                   'ders_30_p_f', 'ders_31_p_f', 'ders_35_p_f', 'ders_36_p_f'],
+        'ders_p_f_Lack_Clarity': ['ders_1_p_f', 'ders_4_p_f', 'ders_5_p_f', 'ders_7_p_f', 'ders_9_p_f'],
+    },
     Questionnaire.dass_m: {
         'DASS_DEPRESSION': ['dass_3_m', 'dass_5_m', 'dass_10_m', 'dass_13_m',
                             'dass_16_m','dass_17_m','dass_21_m'],
@@ -91,10 +145,21 @@ Clusters = {
     },
     Questionnaire.c_ssrs_intake:{
         'cssrs_score': ['c_ssrs_1_life', 'c_ssrs_2_life', 'c_ssrs_3_life',
-                   'c_ssrs_4_life', 'c_ssrs_5_life', 'c_ssrs_6_life'],
+                   'c_ssrs_4_life', 'c_ssrs_5_life', 'c_ssrs_6_life'],  #switch with general score?
         'c_ssrs_intake_2weeks_score': ['c_ssrs_1_2weeks', 'c_ssrs_2_2weeks',
                                  'c_ssrs_3_2weeks', 'c_ssrs_4_2weeks',
                                  'c_ssrs_5_2weeks', 'c_ssrs_6_2weeks'],
     },
+
+
+    # Questionnaire.cssrs_c_intake: {'cssrs_c_intake_2weeks_score':
+    #                                    ['cssrs_c_1_2w', 'cssrs_c_2_2w',
+    #                                     'cssrs_c_3_2w', 'cssrs_c_4_2w',
+    #                                     'cssrs_c_5_2w', 'cssrs_c_6_2w'],
+    #                                }
+    # Questionnaire.cshq_m: {},
+    Questionnaire.sci_af_ca: SCI_AF_CA_clusters,
+    Questionnaire.sci_mother: SCI_MOTHER_clusters,
+    Questionnaire.scs_clin: SCI_CLIN_clusters,
 }
 

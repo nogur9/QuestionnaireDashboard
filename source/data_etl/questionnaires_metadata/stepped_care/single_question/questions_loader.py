@@ -1,5 +1,6 @@
-from source.consts.data_files_paths import exceptional_items_path_df, questionnaires_database_names_map_path, \
-                                            stepped_data_dict, DataDictionary_path_df
+from source.consts.data_files_paths import exceptional_items_path_df, stepped_care_cssrs_renames_path, \
+                                            stepped_data_dict_path, DataDictionary_path_df
+
 from source.consts.enums import DataDictQuestionType
 from source.data_etl.questionnaires_metadata.info_objects import *
 from source.data_etl.questionnaires_metadata.stepped_care.single_question.missing_questions import *
@@ -31,10 +32,11 @@ class QuestionLoader:
     def __init__(self, init_validator=True):
         self.init_validator = init_validator
         self.questions_collection = []
-        print(f"{exceptional_items_path_df = }")
         self.exceptional_items = pd.read_excel(exceptional_items_path_df)
         self.qmc = QuestionsMappingCreator()
         self.questionnaire_map = self.qmc.run()
+        renames = pd.read_csv(stepped_care_cssrs_renames_path)
+        self.stepped_cssrs_renames = dict(zip(renames['old_name'], renames['new_name']))
         self.df = self.concat_data_dict()
 
         questionnaires_database_names_map = pd.read_excel(questionnaires_database_names_map_path)
@@ -56,8 +58,10 @@ class QuestionLoader:
 
 
     def concat_data_dict(self):
-        step_data_dict = pd.read_csv(stepped_data_dict)
         immi_data_dict = pd.read_csv(DataDictionary_path_df)
+
+        step_data_dict = pd.read_csv(stepped_data_dict_path)
+        step_data_dict[self.name_col] = step_data_dict[self.name_col].replace(self.stepped_cssrs_renames)
 
         miss_in_immi = self.questionnaire_map[
             self.questionnaire_map.redcap_name.isna()].standard_question_name.to_list()
@@ -75,6 +79,7 @@ class QuestionLoader:
     def load_questions(self):
 
         for _, row in self.df.iterrows():
+       #     print(f"{row = }")
             question_data, is_checkbox = self._setup(row)
             if is_checkbox:
                 self.questions_collection.extend(self._expend_checkbox_questions(row, question_data))
@@ -116,7 +121,7 @@ class QuestionLoader:
 
 
     def _extract_basic_info(self, row):
-        from source.data_preprocessing.utils.timestamp_creator import TimestampCreator
+        from source.data_processing.utils.timestamp_creator import TimestampCreator
 
         """
         questionnaire_database_name = name in redcap data-dictionary
@@ -209,6 +214,7 @@ class QuestionLoader:
         return one_hot_encodings
 
     def _add_type_based_information(self, row, question_type: QuestionType, is_checkbox: bool):
+
         if question_type.has_choices_info:
             if question_type == QuestionType.Slider:
                 choices = LoadSlider(row).details["desc"]

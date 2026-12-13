@@ -13,11 +13,15 @@ class ScoringInfo:
     columns: List
     reversed_columns: Optional[List[str]]
     clusters: Optional[Dict[str, List[str]]]
-    need_clarification: Optional[bool] = False
     min_score: Optional[int] = None
     max_score: Optional[int] = None
-    require_step_adj: Optional[bool] = False
-    multiple_max_scores: Optional[bool] = False
+    additional_aggregation_function: Optional[ScoringMethod | UniqueScoringMethod | C_SSRS_Scoring] = None
+    additional_score_suffix: Optional[str] = None
+    thresholds: Optional[Dict[str, Dict[str, Any]]] = None
+    skip_main_score: Optional[bool] = False
+    score_name: Optional[str] = None
+    stepped_version: Optional[bool] = False
+
     def __repr__(self):
         return f"{self.questionnaire_name} Score method"
 
@@ -61,7 +65,7 @@ class QuestionsList:
     assert_presence: Optional[bool] = False
 
     def __post_init__(self):
-        variables = [q.variable_name for q in self.questions]
+        variables = [f"{q.variable_name}" for q in self.questions]
         unique_variables = set(variables)
         assert len(variables) == len(unique_variables)
 
@@ -72,7 +76,7 @@ class QuestionsList:
 
 
 
-    def get_by_variable_name(self, variable_name: str) -> Optional[QuestionInfo]:
+    def get_by_variable_name(self, variable_name: str, project_source:str=None) -> Optional[QuestionInfo]:
         requested_qs = [q for q in self.questions if q.variable_name.lower() == variable_name.lower()]
         if len(requested_qs) == 0:
             if self.assert_presence:
@@ -80,7 +84,10 @@ class QuestionsList:
             return None
 
         elif len(requested_qs) > 1:
-            raise Warning(f"found duplicated question {variable_name}")
+            if project_source is not None:
+                requested_qs = [i for i in requested_qs if i.project_source == project_source]
+            else:
+                raise Warning(f"found duplicated question {variable_name}")
 
         return requested_qs[0]
 

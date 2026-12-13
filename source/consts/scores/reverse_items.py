@@ -1,11 +1,10 @@
 from source.consts.questionnaires_names import Questionnaire
+from source.consts.scores.questionnaire_columns import CSHQ_REVERSE_ITEM_STEMS
 
 
 Reverse_Items = {
-    Questionnaire.cshq_f: ['bedtime_2_f', 'bedtime_3_f', 'bedtime_4_f', 'duration_1_f', 'duration_2_f',
-                           'night_wake_1_f'],
-    Questionnaire.cshq_m: ['bedtime_2_m', 'bedtime_3_m', 'bedtime_4_m', 'duration_1_m', 'duration_2_m',
-                           'night_wake_1_m'],
+    Questionnaire.cshq_m: [f'{item}_m' for item in CSHQ_REVERSE_ITEM_STEMS],
+    Questionnaire.cshq_f: [f'{item}_f' for item in CSHQ_REVERSE_ITEM_STEMS],
     Questionnaire.ders: ['ders_1',
                  'ders_2',
                  'ders_6',
@@ -48,18 +47,18 @@ Reverse_Items = {
     Questionnaire.erc_rc: ['erc_rc_10', 'erc_rc_11', 'erc_rc_12'],
 
     Questionnaire.inq: ['inq_7', 'inq_8', 'inq_10', 'inq_13', 'inq_14', 'inq_15'],
-
     Questionnaire.sdq: ['sdq_7', 'sdq_11', 'sdq_14', 'sdq_21', 'sdq_25'],
-    Questionnaire.sdq_parents_f: ['sdq_7_parents_f', 'sdq_11_parents_f', 'sdq_14_parents_f', 'sdq_21_parents_f',
-                                  'sdq_25_parents_f'],
     Questionnaire.sdq_parents_m: ['sdq_7_parents_m', 'sdq_11_parents_m', 'sdq_14_parents_m', 'sdq_21_parents_m',
                                   'sdq_25_parents_m'],
+    Questionnaire.sdq_parents_f: ['sdq_7_parents_f', 'sdq_11_parents_f', 'sdq_14_parents_f', 'sdq_21_parents_f',
+                                  'sdq_25_parents_f'],
 
     Questionnaire.trq_sf_maris_clin: ['trq_sf_maris_1_clin', 'trq_sf_maris_2_clin',
                                       'trq_sf_maris_3_clin', 'trq_sf_maris_4_clin'],
     Questionnaire.trq_sf_maris_stu: ['trq_sf_maris_1_stu', 'trq_sf_maris_2_stu',
                                      'trq_sf_maris_3_stu', 'trq_sf_maris_4_stu'],
-
+    Questionnaire.maris_soq_sf: ["maris_soq_sf_2", "maris_soq_sf_3", "maris_soq_sf_5"],
     Questionnaire.wai: ['wai_4', 'wai_10'],
     Questionnaire.wai_immirisk_clin: ['wai_t_immi_4_clin', 'wai_t_immi_10_clin'],
+    # Questionnaire.CSHQ: ["bedtime_2", "bedtime_3", "bedtime_4", "bedtime_5", "bedtime_6", "bedtime_7", "bedtime_8", "bedtime_9"]  # ToDo add in the scoring function
 }

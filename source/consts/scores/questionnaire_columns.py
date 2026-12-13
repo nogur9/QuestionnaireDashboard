@@ -1,7 +1,31 @@
 from source.consts.questionnaires_names import Questionnaire
+from source.data_processing.questionnaire_scores.computation.c_ssrs.cssrs_clin_columns import (
+    ALL_CLINICIAN_CSSRS_COLUMNS,
+)
+
 DEFAULT = 'default'
 
+CSHQ_SCORE_ITEM_STEMS = [
+    'bedtime_2', 'bedtime_3', 'bedtime_4', 'bedtime_5', 'bedtime_6', 'bedtime_7', 'bedtime_8', 'bedtime_9',
+    'duration_1', 'duration_2', 'duration_3', 'duration_4', 'duration_5', 'duration_6', 'duration_7',
+    'duration_8', 'duration_9', 'duration_10', 'duration_11', 'duration_12', 'duration_13', 'duration_14',
+    'duration_15',
+    'night_wake_1', 'night_wake_2',
+    'day_wake_2', 'day_wake_3', 'day_wake_4', 'day_wake_5', 'day_wake_6',
+    'sleepiness_1', 'sleepiness_2', 'daytime_sleepiness_3',
+]
+
+CSHQ_REVERSE_ITEM_STEMS = [
+    'bedtime_5', 'bedtime_6', 'bedtime_7', 'bedtime_8', 'bedtime_9',
+    'duration_1', 'duration_4', 'duration_5', 'duration_6', 'duration_7', 'duration_8', 'duration_9',
+    'duration_10', 'duration_11', 'duration_12', 'duration_13', 'duration_14', 'duration_15',
+    'night_wake_1', 'night_wake_2',
+    'day_wake_3', 'day_wake_4', 'day_wake_5', 'day_wake_6',
+    'sleepiness_1', 'sleepiness_2', 'daytime_sleepiness_3',
+]
+
 Scores_Columns = {
+
     Questionnaire.ARI_P_M: [
         'ari_p_1_m', 'ari_p_2_m', 'ari_p_3_m', 'ari_p_4_m', 'ari_p_5_m', 'ari_p_6_m'],  # V
     Questionnaire.ARI_S: [
@@ -24,35 +48,28 @@ Scores_Columns = {
 ], # V
     Questionnaire.cdrsr_clin: DEFAULT,  # V   -  not cdrs_sum_clin
 
-    Questionnaire.cgi_s_clin: ['cgi_s_base_clin'],
-    # V   There is a column named - cgi_s_clin, in the opening questionnaire, might be confusing
-    Questionnaire.chameleon: ['chameleon_follow_stu',
-                              'treatment_end_stu',
-                              'chameleon_ideation_stu',
-                              'chameleon_behavior_stu',
-                              'chameleon_attempt_stu',
-                              'chameleon_nssi_stu',
-                              'chameleon_suicide_er_stu',
-                              'chameleon_psychiatric_stu',
-                              'emergency_stu',
-                              'chameleon_psychotherapy_stu',
-                              'chameleon_psychotherapy_2_stu___1',
-                              'chameleon_psychotherapy_2_stu___2',
-                              'chameleon_psychotherapy_2_stu___3',
-                              'chameleon_psychotherapy_2_stu___4',
-                              'chameleon_psychotherapy_2_stu___5',
-                              'chameleon_psychotherapy_2_stu___6',
-                              'chameleon_psychotherapy_2_stu___7',
-                              'chameleon_medicine_stu',
-                              'chameleon_medicine_2_stu___1',
-                              'chameleon_medicine_2_stu___2',
-                              'chameleon_medicine_2_stu___3',
-                              'chameleon_medicine_2_stu___4',
-                              'chameleon_medicine_2_stu___5',
-                              ],  # missing score
+    # Steeped
+    Questionnaire.cssrs_c_intake: [
+                                'cssrs_c_1_life',
+                                'cssrs_c_2_life',
+                                'cssrs_c_3_life',
+                                'cssrs_c_4_life',
+                                'cssrs_c_5_life',
+                                'cssrs_c_6_life',
 
-    Questionnaire.cps_clin: DEFAULT,  # V
-    Questionnaire.cps_stu: DEFAULT,
+                                'cssrs_c_1_2w',
+                                'cssrs_c_2_2w',
+                                'cssrs_c_3_2w',
+                                'cssrs_c_4_2w',
+                                'cssrs_c_5_2w',
+                                'cssrs_c_6_2w'],
+
+    Questionnaire.cssrs_c_measurs: [
+                                    'cssrs_c_measurs_1_2w', 'cssrs_c_measurs_2_2w',
+                                    'cssrs_c_measurs_3_2w', 'cssrs_c_measurs_4_2w',
+                                    'cssrs_c_measurs_5_2w', 'cssrs_c_measurs_6_2w'],
+
+    # Immi
     Questionnaire.c_ssrs_intake: [
         'c_ssrs_1_life',
         'c_ssrs_2_life',
@@ -81,6 +98,8 @@ Scores_Columns = {
         #   'c_ssrs_7',
         #  'c_ssrs_8',
     ],
+
+    Questionnaire.c_ssrs_clin: ALL_CLINICIAN_CSSRS_COLUMNS,
     Questionnaire.c_ssrs_stu: [
         'c_ssrs_t_2weeks_1_stu',
         'c_ssrs_t_2weeks_2_stu',
@@ -145,6 +164,9 @@ Scores_Columns = {
         'cts_c_4'],  # V
     Questionnaire.cts_m: DEFAULT,
     Questionnaire.cts_f: DEFAULT,
+
+    Questionnaire.cshq_m: [f'{item}_m' for item in CSHQ_SCORE_ITEM_STEMS],  # V
+    Questionnaire.cshq_f: [f'{item}_f' for item in CSHQ_SCORE_ITEM_STEMS],  # V
 
     Questionnaire.cyberbulling: [  # V
         'cyberbulling_1', 'cyberbulling_2', 'cyberbulling_3', 'cyberbulling_4',
@@ -212,8 +234,83 @@ Scores_Columns = {
         'ders_34',
         'ders_35',
         'ders_36'],  # V
-    Questionnaire.ders_p_m: DEFAULT,  # V
-    Questionnaire.ders_p_f: DEFAULT,  # V
+    Questionnaire.ders_p_m: [
+        'ders_1_p_m',
+        'ders_2_p_m',
+        'ders_3_p_m',
+        'ders_4_p_m',
+        'ders_5_p_m',
+        'ders_6_p_m',
+        'ders_7_p_m',
+        'ders_8_p_m',
+        'ders_9_p_m',
+        'ders_10_p_m',
+        'ders_11_p_m',
+        'ders_12_p_m',
+        'ders_13_p_m',
+        'ders_14_p_m',
+        'ders_15_p_m',
+        'ders_16_p_m',
+        'ders_17_p_m',
+        'ders_18_p_m',
+        'ders_19_p_m',
+        'ders_20_p_m',
+        'ders_21_p_m',
+        'ders_22_p_m',
+        'ders_23_p_m',
+        'ders_24_p_m',
+        'ders_25_p_m',
+        'ders_26_p_m',
+        'ders_27_p_m',
+        'ders_28_p_m',
+        'ders_29_p_m',
+        'ders_30_p_m',
+        'ders_31_p_m',
+        'ders_32_p_m',
+        'ders_33_p_m',
+        'ders_34_p_m',
+        'ders_35_p_m',
+        'ders_36_p_m'],  # V
+
+    Questionnaire.ders_p_f: [
+        'ders_1_p_f',
+        'ders_2_p_f',
+        'ders_3_p_f',
+        'ders_4_p_f',
+        'ders_5_p_f',
+        'ders_6_p_f',
+        'ders_7_p_f',
+        'ders_8_p_f',
+        'ders_9_p_f',
+        'ders_10_p_f',
+        'ders_11_p_f',
+        'ders_12_p_f',
+        'ders_13_p_f',
+        'ders_14_p_f',
+        'ders_15_p_f',
+        'ders_16_p_f',
+        'ders_17_p_f',
+        'ders_18_p_f',
+        'ders_19_p_f',
+        'ders_20_p_f',
+        'ders_21_p_f',
+        'ders_22_p_f',
+        'ders_23_p_f',
+        'ders_24_p_f',
+        'ders_25_p_f',
+        'ders_26_p_f',
+        'ders_27_p_f',
+        'ders_28_p_f',
+        'ders_29_p_f',
+        'ders_30_p_f',
+        'ders_31_p_f',
+        'ders_32_p_f',
+        'ders_33_p_f',
+        'ders_34_p_f',
+        'ders_35_p_f',
+        'ders_36_p_f'],
+
+    # Questionnaire.ders_p_f: DEFAULT,  # V
     Questionnaire.dshi_pre: DEFAULT,  # V
     Questionnaire.dshi_post: DEFAULT,  # V
 
@@ -306,12 +403,21 @@ Scores_Columns = {
         'erq_ca_5',
         'erq_ca_6', 'erq_ca_7',
         'erq_ca_8', 'erq_ca_9',
-        'erq_ca_10'],  # V
+        'erq_ca_10'],
 
+    Questionnaire.the_impact_of_event_scalerevised_m: ["ies_r_1_m", "ies_r_2_m", "ies_r_3_m",
+                                                       "ies_r_4_m", "ies_r_5_m", "ies_r_6_m",
+                                                       "ies_r_7_m", "ies_r_8_m", "ies_r_9_m",
+                                                       "ies_r_10_m", "ies_r_11_m", "ies_r_12_m",
+                                                       "ies_r_13_m", "ies_r_14_m", "ies_r_15_m",
+                                                       "ies_r_16_m", "ies_r_17_m", "ies_r_18_m",
+                                                       "ies_r_19_m", "ies_r_20_m", "ies_r_21_m",
+                                                       "ies_r_22_m"],
     Questionnaire.inq: [
         'inq_1', 'inq_2', 'inq_3', 'inq_4', 'inq_5', 'inq_6', 'inq_7', 'inq_8',
             'inq_9', 'inq_10', 'inq_11', 'inq_12', 'inq_13', 'inq_14', 'inq_15'], # V
-
+    Questionnaire.isi_m: ["isi_1_m", "isi_2_m", "isi_3_m", "isi_4_m", "isi_5_m",
+                          "isi_6_m", "isi_7_m", "isi_8_m"],
     Questionnaire.mast: [
         'mast_1',
         'mast_2',
@@ -352,13 +458,13 @@ Scores_Columns = {
         'maris_sci_sf_4',
         'maris_sci_sf_5',
         'maris_sci_sf_6', 'maris_sci_sf_7', 'maris_sci_sf_8',
-        'maris_sci_sf_9'],  # missing Score
+        'maris_sci_sf_9'],
     Questionnaire.maris_soq_sf: [
         'maris_soq_sf_1',
         'maris_soq_sf_2',
         'maris_soq_sf_3',
         'maris_soq_sf_4',
-        'maris_soq_sf_5', 'maris_soq_sf_6', 'maris_soq_sf_7', 'maris_soq_sf_8'],  # missing Score
+        'maris_soq_sf_5', 'maris_soq_sf_6', 'maris_soq_sf_7', 'maris_soq_sf_8'],
     Questionnaire.mfq: [
         'mfq_1',
         'mfq_2',
@@ -506,36 +612,31 @@ Scores_Columns = {
         'sci_p_13_m',
         'sci_p_14_m',
         'sci_p_15_m'
+    ],
+    Questionnaire.scs_clin: [
+        'sci_c_1_1_clin',
+        'scs_2_1_clin',
+        'scs_2_2_clin',
+        'scs_2_3_clin',
+        'scs_2_4_clin',
+        'sci_c_3_1_clin',
+        'sci_c_3_2_clin',
+        'sci_c_3_3_clin',
+        'sci_c_3_4_clin',
+        'sci_c_4_1_clin',
+        'sci_c_4_2_clin',
+        'sci_c_4_3_clin',
+        'sci_c_4_4_clin',
+        'sci_c_5_1_clin',
+        'sci_c_5_2_clin',
     ],  # V
-    Questionnaire.sdq: [
-    'sdq_1',
-    'sdq_2',
-    'sdq_3',
-    'sdq_4',
-    'sdq_5',
-    'sdq_6',
-    'sdq_7',
-    'sdq_8',
-    'sdq_9',
-    'sdq_10',
-    'sdq_11',
-    'sdq_12',
-    'sdq_13',
-    'sdq_14',
-    'sdq_15',
-    'sdq_16',
-    'sdq_17',
-    'sdq_18',
-    'sdq_19',
-    'sdq_20',
-    'sdq_21',
-    'sdq_22',
-    'sdq_23',
-    'sdq_24',
-    'sdq_25'
-], # V
-
-    Questionnaire.sdq_parents_m: DEFAULT,  # V
+    Questionnaire.sdq: [f'sdq_{i}' for i in range(1, 26) if i not in (1, 4, 9, 17, 20)],  # V
+    Questionnaire.sdq_parents_m: [
+        f'sdq_{i}_parents_m' for i in range(1, 26) if i not in (1, 4, 9, 17, 20)
+    ],  # V
+    Questionnaire.sdq_parents_f: [
+        f'sdq_{i}_parents_f' for i in range(1, 26) if i not in (1, 4, 9, 17, 20)
+    ],  # V
     Questionnaire.siq: [
     'siq_1',
     'siq_2',
@@ -613,108 +714,3 @@ Scores_Columns = {
             'wai_9', 'wai_10', 'wai_11', 'wai_12'], # V
 
 }
-
-"""
-ToDo:
-
-cshq:
-
-cshq_m_timestamp
-age_cshq_m
-bedtime_1_m
-bedtime_2_m
-bedtime_3_m
-bedtime_4_m
-bedtime_5_m
-bedtime_6_m
-bedtime_7_m
-bedtime_8_m
-bedtime_9_m
-bedtime_10_m
-duration_1_m
-duration_2_m
-duration_3_m
-duration_4_m
-duration_5_m
-duration_6_m
-duration_7_m
-duration_8_m
-duration_9_m
-duration_10_m
-duration_11_m
-duration_12_m
-duration_13_m
-duration_14_m
-duration_15_m
-night_wake_1_m
-night_wake_2_m
-night_wake_3_m
-day_wake_1_m
-day_wake_2_m
-day_wake_3_m
-day_wake_4_m
-day_wake_5_m
-day_wake_6_m
-sleepiness_1_m
-sleepiness_2_m
-daytime_sleepiness_3_m 
-
-
-
-
-
-
-
-
-
-    'scs_clin': [
-        'sci_c_1_1_clin',
-        'scs_2_1_clin',
-        'scs_2_2_clin',
-        'scs_2_3_clin',
-        'scs_2_4_clin',
-        'sci_c_3_1_clin',
-        'sci_c_3_2_clin',
-        'sci_c_3_3_clin',
-        'sci_c_3_4_clin',
-        'sci_c_4_1_clin',
-        'sci_c_4_2_clin',
-        'sci_c_4_3_clin',
-        'sci_c_4_4_clin',
-        'sci_c_5_1_clin',
-        'sci_c_5_2_clin'
-    ],
-    'scs_stu': [
-        'sci_c_1_1_stu',
-        'scs_2_1_stu',
-        'scs_2_2_stu',
-        'scs_2_3_stu',
-        'scs_2_4_stu',
-        'sci_c_3_1_stu',
-        'sci_c_3_2_stu',
-        'sci_c_3_3_stu',
-        'sci_c_3_4_stu',
-        'sci_c_4_1_stu',
-        'sci_c_4_2_stu',
-        'sci_c_4_3_stu',
-        'sci_c_4_4_stu',
-        'sci_c_5_1_stu',
-        'sci_c_5_2_stu'
-    ],
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-"""

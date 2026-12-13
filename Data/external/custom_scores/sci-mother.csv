@@ -1,0 +1,16 @@
+item,Text,sub-scale
+sci_p_1_m,"ילדך מציג בעיה שהוא תופס כבלתי נסבלת ובלתי פתירה (מצב שמתואר כחסר מפלט או את עצמם כ""לא יכולים להמשיך ככה יותר"")",Entrapment
+sci_p_2_m,חווה כאבים רגשיים,Affective Disturbance
+sci_p_3_m,חווה שינויים קיצוניים במצב רוח או עליה חדה ברגשות שליליים,Affective Disturbance
+sci_p_4_m,חווה חרדה משמעותית (כמו התקף חרדה) שמלווה באי נוחות,Affective Disturbance
+sci_p_5_m,עליה או חידוש באי יכולות לחוות ענין או הנאה או לדמיין שיהיה ענין או הנאה מחוויה עתידית שבעבר נהג להנות ממנה,Affective Disturbance
+sci_p_6_m,עיסוק תמדי או אינטנסיבי במצוקה שחווה ובאירועי החיים שהובילו למצוקה,Loss of cognitive control
+sci_p_7_m,חוסר יכולת להסיח את הדעת מדפוסי חשיבה שליליים וחזרתיים,Loss of cognitive control
+sci_p_8_m,ליקוי יכולת לעבד מידע או לקבל החלטות,Loss of cognitive control
+sci_p_9_m,נסיונות לא מוצלחים להסיח את הדעת ממחשבות שליליות וטורדניות,Loss of cognitive control
+sci_p_10_m,נע בחוסר שקט,Hyperarousal
+sci_p_11_m,חווה דריכות יתר,Hyperarousal
+sci_p_12_m,חווה עצבנות,Hyperarousal
+sci_p_13_m,חווה קשיי שינה,Hyperarousal
+sci_p_14_m,לאחרונה מבטא נסיגה או צמצום בפעילויות חברתיות,Social Withdrawal
+sci_p_15_m,מתחמק מתקשורת עם אחרים הקרובים אליו,Social Withdrawal

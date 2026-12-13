@@ -171,6 +171,7 @@ class QuestionsMappingCreator:
 
 
     def _setup_for_mapping_question(self, questionnaire, question):
+        # print(f"{questionnaire = } \  {question = } (mapping creator)")
         new_map = {
             'questionnaire': questionnaire,
             'standard_question_name': question.strip()

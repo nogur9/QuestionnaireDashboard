@@ -137,6 +137,7 @@ Stepped_Care_Extras  = {
  'cssrs_clin_ssc': 'STEPPED_ONLY',
  'cgas_clin': 'STEPPED_ONLY',
  'ending_clin': 'STEPPED_ONLY',
+ 'bpd_c': 'STEPPED_ONLY',
 
 }
 

@@ -3,6 +3,7 @@ Null_Scores = [
 'opening_child_pre',
 'er_questionnaire_clin',
 'ffq_sum',
+'fhs',
 'screening_form',
 'opening',
 'demographic_parents_f',
@@ -25,13 +26,14 @@ Null_Scores = [
 'ending',
 'opening_parents_m',
 'intro',
+'cps_clin'
+'chameleon',
+
 ]
 
 
 Unique_Scores = [
-'chameleon',
 'cpss_c',
-'cps_clin'
 ]
 
 
@@ -49,7 +51,6 @@ CSSRS = [
 
 SCI = [
 # 'sciafca',
-'sci_c_clin',
 'sci_c_stu',
 # 'scip_m',
 'scip_f',
