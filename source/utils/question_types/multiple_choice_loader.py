@@ -14,6 +14,7 @@ class MultipleChoiceLoader:
     branching_col = "Branching Logic (Show field only if...)"
 
     BinaryOptions = [{0: 'לא', 1:'כן'},
+                     {1: 'לא', 2: 'כן'},
                      {0: 'No', 1:'Yes'},
                      {0: 'לא מילא', 1:'מילא'},
                      {0: 'No - Control', 1:'Yes - Study Cohort'}
@@ -48,12 +49,18 @@ class MultipleChoiceLoader:
         if len(self.choices_dict.keys()) == 2:
             if set(self.choices_dict.keys()) == {0, 1}: #add yes \ no check
                 for binary_option in self.BinaryOptions:
-                    if (self.choices_dict[0] == binary_option[0]) and (self.choices_dict[1] == binary_option[1]):
-                        return QuestionType.Binary
+                    if set(binary_option.keys()) == {0, 1}:
+                        if (self.choices_dict[0] == binary_option[0]) and (self.choices_dict[1] == binary_option[1]):
+                            return QuestionType.Binary
                 else:
                     #print(f"non binary 0-1 {self.choices_dict}")
                     return QuestionType.CategoricalBinary
             elif set(self.choices_dict.keys()) == {1, 2}:
+                for binary_option in self.BinaryOptions:
+                    if set(binary_option.keys()) == {1, 2}:
+                        if (self.choices_dict[1] == binary_option[1]) and (self.choices_dict[2] == binary_option[2]):
+                            return QuestionType.Binary
+
                 return QuestionType.CategoricalBinary
 
         if self._is_ordinal(self.choices_dict):

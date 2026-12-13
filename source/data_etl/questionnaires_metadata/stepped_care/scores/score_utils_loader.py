@@ -125,7 +125,6 @@ class ScoreUtilsLoader:
                         aggregation_function = q_scoring_info.aggregation_function,
                         reversed_columns = self.reverse_items.get(new_q_name, []),
                         clusters = self.clusters.get(new_q_name, {}),
-                        need_clarification = q_scoring_info.need_clarification,
                         min_score = q_scoring_info.min_score,
                         max_score = q_scoring_info.max_score,
                     )

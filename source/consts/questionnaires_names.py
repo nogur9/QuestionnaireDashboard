@@ -6,6 +6,8 @@ from pathlib import Path
 from typing import Dict, Iterable, Optional
 
 
+
+
 def _normalize_key(name: str) -> str:
     """
     Internal helper: produce a stable key for lookup.
@@ -84,7 +86,6 @@ def _build_enum_and_alias_map() -> tuple["Questionnaire", Dict[str, "Questionnai
 # Public enum: each member name is taken from the CSV "name" column.
 # Example: Questionnaire.c_ssrs, Questionnaire.ARI_P_M, ...
 Questionnaire, _ALIAS_TO_ENUM = _build_enum_and_alias_map()
-print(0)
 
 def normalize_questionnaire_name(name: Optional[str]) -> Optional[str]:
     """

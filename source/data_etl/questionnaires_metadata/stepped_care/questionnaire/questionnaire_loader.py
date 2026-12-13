@@ -1,6 +1,6 @@
 from typing import List
 
-from source.data_etl.questionnaires_metadata.stepped_care.scores.scores_loader import ScoresLoader
+from source.data_etl.questionnaires_metadata.stepped_care.scores.scores_info_loader import ScoresInfoLoader
 from source.utils.question_types.questions_mapping_creator import QuestionsMappingCreator
 import pandas as pd
 from source.consts.data_files_paths import participant_types_file_path, scmci_path_df, \
@@ -32,7 +32,7 @@ class QuestionnaireLoader:
 
         self.participant_types_map = self._get_participants_type_map()
         self.questions_list = QuestionLoader().load_questions()
-        self.scores_list = ScoresLoader().load()
+        self.scores_list = ScoresInfoLoader().load()
         self.qmc = QuestionsMappingCreator()
         self.questions_map_df = self.qmc.run()
 
@@ -54,7 +54,7 @@ class QuestionnaireLoader:
 
 
     def _get_questionnaire_project_source(self, items: List[QuestionInfo]):
-        # full research in source/data_etl/etl/stepped_care/questionnaire-project source.ipynb
+        # full research in source/data_etl/ETL_process/stepped_care/questionnaire-project source.ipynb
         df = pd.DataFrame([{'project_source': i.project_source,
                             'variable_name': i.variable_name} for i in items])
         n_unique = df.project_source.nunique()
