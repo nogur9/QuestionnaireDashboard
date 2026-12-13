@@ -416,7 +416,7 @@ ScoringInfo(
             columns=self.scores_utils.scores_columns[Questionnaire.SAS],
             aggregation_function = ScoringMethod.SAS_AVERAGE,  # exclude response 6 ('cannot answer') before mean
             reversed_columns = [],
-            clusters = {},
+            clusters = self.scores_utils.clusters[Questionnaire.SAS],
             min_score=1, max_score=5
         ),
         ScoringInfo(

@@ -150,7 +150,12 @@ Clusters = {
                                  'c_ssrs_3_2weeks', 'c_ssrs_4_2weeks',
                                  'c_ssrs_5_2weeks', 'c_ssrs_6_2weeks'],
     },
-
+    Questionnaire.SAS: {
+        'SAS_School': [f'sas_{i}' for i in range(1, 7)],
+        'SAS_Friends': [f'sas_{i}' for i in range(7, 16)],
+        'SAS_Family': [f'sas_{i}' for i in range(16, 22)],
+        'SAS_Dating': ['sas_22', 'sas_23'],
+    },
 
     # Questionnaire.cssrs_c_intake: {'cssrs_c_intake_2weeks_score':
     #                                    ['cssrs_c_1_2w', 'cssrs_c_2_2w',
@@ -161,5 +166,6 @@ Clusters = {
     Questionnaire.sci_af_ca: SCI_AF_CA_clusters,
     Questionnaire.sci_mother: SCI_MOTHER_clusters,
     Questionnaire.scs_clin: SCI_CLIN_clusters,
+
 }
 
